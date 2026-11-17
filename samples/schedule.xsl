@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="html" encoding="utf-8" indent="yes"/>
+<xsl:template match="/Schedule"><html lang="uk"><head><meta charset="utf-8"/><title>Розклад</title><style>body{font-family:Arial;margin:2em}td,th{padding:.7em;border:1px solid #aaa}table{border-collapse:collapse}</style></head><body><h1>Розклад занять</h1><table><tr><th>День</th><th>Предмет</th><th>Викладач</th><th>Факультет</th><th>Аудиторія</th><th>Група</th></tr><xsl:for-each select="Lesson"><tr><td><xsl:value-of select="@day"/></td><td><xsl:value-of select="@subject"/></td><td><xsl:value-of select="Teacher"/></td><td><xsl:value-of select="Teacher/@faculty"/></td><td><xsl:value-of select="@room"/></td><td><xsl:value-of select="@group"/></td></tr></xsl:for-each></table></body></html></xsl:template></xsl:stylesheet>

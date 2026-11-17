@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Schedule>
+  <Lesson id="1" subject="ООП" room="101" day="Понеділок" group="К-26"><Teacher faculty="ФКНК">Олександр Галавай</Teacher></Lesson>
+  <Lesson id="2" subject="Математична логіка" room="204" day="Середа"><Teacher faculty="ФКНК">Викладач логіки</Teacher></Lesson>
+  <Lesson id="3" subject="ООП" room="105" day="П’ятниця" group="К-26" kind="Лабораторна"><Teacher faculty="ФКНК">Олександр Галавай</Teacher></Lesson>
+</Schedule>
