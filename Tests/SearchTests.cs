@@ -2,6 +2,30 @@ using XmlSchedule;
 using Xunit;
 public class SearchTests
 {
+    [Theory]
+    [InlineData("<Teacher faculty='F'>Оле<![CDATA[кса]]>ндр</Teacher>","Олександр","F")]
+    [InlineData("<Other><Teacher>Зайвий</Teacher></Other><Teacher faculty='F'>Правильний</Teacher>","Правильний","F")]
+    [InlineData("<Teacher faculty='F'>Перший</Teacher><Teacher faculty='G'>Другий</Teacher>","Перший","F")]
+    [InlineData("<Teacher faculty='F'>Ім’я <Name>Прізвище</Name></Teacher>","Ім’я Прізвище","F")]
+    [InlineData("<Teacher faculty='F'/>","","F")]
+    public void StrategiesAgreeOnXmlStructure(string content,string teacher,string faculty)
+    {
+        string p=Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(p,$"<Schedule><Lesson id='1'>{content}</Lesson><Lesson id='2'/></Schedule>");
+            var expected=new DomSearch().Search(p,new());
+            Assert.Equal(2,expected.Count);Assert.Equal(teacher,expected[0].Teacher);Assert.Equal(faculty,expected[0].Faculty);
+            Assert.Equal(expected,new SaxSearch().Search(p,new()));Assert.Equal(expected,new LinqSearch().Search(p,new()));
+        }
+        finally { File.Delete(p); }
+    }
+    [Fact] public void RejectsUnsupportedDefaultNamespace()
+    {
+        string p=Path.GetTempFileName();
+        try { File.WriteAllText(p,"<Schedule xmlns='urn:other'><Lesson/></Schedule>");foreach(var s in new IXmlSearchStrategy[]{new SaxSearch(),new DomSearch(),new LinqSearch()})Assert.Throws<InvalidDataException>(()=>s.Search(p,new())); }
+        finally { File.Delete(p); }
+    }
     static string Sample(string name)=>Path.Combine(AppContext.BaseDirectory,"samples",name);
     [Theory][InlineData("",null,3)][InlineData("ООП",null,2)][InlineData("ооп","Понеділок",1)][InlineData("невідоме",null,0)]
     public void StrategiesAgree(string keyword,string? day,int count)
